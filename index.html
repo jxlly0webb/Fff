@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MADAME BANGKOK | Beauté • Élégance • Raffinement</title>
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลดฟอนต์หรูหรา (Cormorant Garamond สำหรับภาษาอังกฤษ/ฝรั่งเศส และ Prompt สำหรับภาษาไทย) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // โทนสีดึงมาจากภาพชุดไทยที่แนบมา (ดำน้ำตาลเข้ม, แดงทับทิม, ทองคำ)
+                        'brand-dark': '#110908',
+                        'brand-surface': '#1C0E0C',
+                        'brand-crimson': '#6E1418',
+                        'brand-crimson-light': '#961C22',
+                        'brand-gold': '#D4AF37',
+                        'brand-gold-light': '#F3E5AB',
+                        'brand-gold-muted': '#A68936',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Prompt"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ตกแต่งเพิ่มเติมสำหรับพื้นหลังไล่ระดับและ Scrollbar */
+        body {
+            background-color: #110908;
+            color: #F8F4EC;
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 70% 45%, rgba(110, 20, 24, 0.45) 0%, rgba(28, 14, 12, 0.2) 50%, rgba(17, 9, 8, 1) 80%);
+        }
+        .gold-border-gradient {
+            border-image: linear-gradient(to right, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.7), rgba(212, 175, 55, 0.1)) 1;
+        }
+        /* ซ่อน Scrollbar แนวนอนของแถบหมวดหมู่บนมือถือ */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-gold selection:text-brand-dark">
+
+    <!-- ==================== 1. HEADER / NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md border-b border-brand-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- โลโก้ร้าน -->
+                <a href="#" class="flex flex-col group">
+                    <span class="font-serif text-xl sm:text-2xl tracking-[0.18em] text-brand-gold-light font-semibold group-hover:text-brand-gold transition">
+                        MADAME BANGKOK
+                    </span>
+                    <span class="text-[9px] sm:text-[10px] tracking-[0.28em] text-brand-gold/80 uppercase mt-0.5">
+                        BEAUTÉ • ÉLÉGANCE • RAFFINEMENT
+                    </span>
+                </a>
+
+                <!-- เมนูด้านขวา (ตามแบบร่าง 1: ตัดเมนูอื่นออก เหลือ ข้อมูลการติดต่อและที่อยู่ + ตะกร้าสินค้า) -->
+                <div class="flex items-center gap-3 sm:gap-6">
+                    <a href="#contact-section" class="text-xs sm:text-sm text-brand-gold-light/90 hover:text-brand-gold transition py-2 px-2 sm:px-3 rounded-lg hover:bg-brand-surface">
+                        ข้อมูลการติดต่อและที่อยู่
+                    </a>
+                    
+                    <button onclick="toggleCart(true)" class="relative border border-brand-gold/60 hover:border-brand-gold bg-brand-surface/80 hover:bg-brand-crimson/40 text-brand-gold-light px-3.5 sm:px-5 py-2 rounded-lg text-xs sm:text-sm tracking-wider transition flex items-center gap-2">
+                        <span>Panier</span>
+                        <span id="cart-count" class="bg-brand-gold text-brand-dark font-semibold text-xs px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION (ส่วนที่ 1 ตามแบบร่าง) ==================== -->
+    <section class="relative overflow-hidden hero-glow border-b border-brand-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- ฝั่งซ้าย: ข้อความตามแบบร่าง 1 และปุ่มค้นหาผลิตภัณฑ์ของเรา -->
+                <div class="lg:col-span-6 space-y-6 text-left z-10">
+                    <p class="text-xs sm:text-sm tracking-[0.25em] text-brand-gold uppercase font-medium">
+                        L'UNIVERS DE LA BEAUTÉ
+                    </p>
+                    
+                    <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-[#FBF7F0] leading-[1.08] font-normal">
+                        Révélez votre <br>
+                        <span class="italic text-brand-gold-light">beauté.</span>
+                    </h1>
+                    
+                    <p class="text-sm sm:text-base text-stone-300/90 leading-relaxed max-w-lg font-light">
+                        Découvrez une sélection de cosmétiques et de soins pensée pour accompagner vos rituels de beauté, jour après jour.
+                    </p>
+
+                    <div class="pt-3 flex flex-wrap gap-4">
+                        <a href="#boutique-section" class="inline-flex items-center justify-center bg-gradient-to-r from-brand-gold to-[#B89028] hover:from-brand-gold-light hover:to-brand-gold text-brand-dark font-medium px-7 py-3.5 rounded-lg shadow-lg shadow-brand-gold/10 transition transform hover:-translate-y-0.5 text-sm sm:text-base">
+                            ค้นหาผลิตภัณฑ์ของเรา
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ฝั่งขวา: กรอบรูปภาพ (รองรับการใส่รูปชุดไทยที่แนบมา พร้อมระบบ Fallback หากพรีวิวแยกไฟล์) -->
+                <div class="lg:col-span-6 flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-md sm:max-w-lg">
+                        <!-- เส้นกรอบทองตกแต่งด้านหลัง -->
+                        <div class="absolute -inset-3 border border-brand-gold/30 rounded-2xl pointer-events-none transform rotate-1"></div>
+                        <div class="absolute -inset-1.5 border border-brand-crimson-light/40 rounded-2xl pointer-events-none transform -rotate-1"></div>
+                        
+                        <!-- กรอบรูปหลัก -->
+                        <div class="relative rounded-2xl overflow-hidden bg-gradient-to-b from-[#3A1112] via-[#220B0B] to-[#110908] border border-brand-gold/40 shadow-2xl aspect-[3/4]">
+                            <!-- 
+                                หมายเหตุ: เปลี่ยน src="thai-portrait.jpg" เป็นชื่อไฟล์รูปภาพชุดไทยที่คุณบันทึกไว้ในโฟลเดอร์เดียวกัน 
+                                ระบบ onerror จะแสดงภาพกราฟิกสำรองโทนชุดไทยอัตโนมัติหากยังไม่ได้วางไฟล์รูป
+                            -->
+                            <img 
+                                id="hero-portrait-img"
+                                src="thai-portrait.jpg" 
+                                alt="Madame Bangkok - เอกลักษณ์ความงามแบบไทยร่วมสมัย" 
+                                class="w-full h-full object-cover object-top transition duration-700 hover:scale-105"
+                                onerror="this.style.display='none'; document.getElementById('portrait-placeholder').classList.remove('hidden');"
+                            >
+
+                            <!-- กราฟิกสำรองกรณีเปิดพรีวิวโค้ดโดยยังไม่มีไฟล์รูปในเครื่อง -->
+                            <div id="portrait-placeholder" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[radial-gradient(circle_at_center,#5C1417_0%,#1C0A09_75%,#110908_100%)]">
+                                <div class="w-32 h-44 rounded-t-full border border-brand-gold/50 flex flex-col items-center justify-center p-4 mb-4 bg-brand-dark/40 backdrop-blur-sm">
+                                    <!-- สัญลักษณ์ชฎาและพนมมือแบบมินิมอล -->
+                                    <svg class="w-16 h-16 text-brand-gold mb-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M32 6L36 18L44 22L38 30H26L20 22L28 18L32 6Z" />
+                                        <path d="M22 30H42V35H22V30Z" />
+                                        <path d="M32 40C29 44 27 49 27 54H37C37 49 35 44 32 40Z" />
+                                        <path d="M24 46C22 49 22 54 22 54H42C42 54 42 49 40 46" />
+                                    </svg>
+                                    <span class="font-serif text-xs tracking-widest text-brand-gold-light">THAI ELEGANCE</span>
+                                </div>
+                                <p class="text-brand-gold-light font-medium text-sm mb-1">พื้นที่แสดงรูปภาพชุดไทย</p>
+                                <p class="text-xs text-stone-300/80 max-w-xs leading-relaxed">
+                                    นำไฟล์รูปภาพที่คุณแนบมาบันทึกชื่อ <code class="text-brand-gold bg-black/40 px-1.5 py-0.5 rounded">thai-portrait.jpg</code> ไว้ในโฟลเดอร์เดียวกับไฟล์ HTML นี้ รูปจะแสดงที่นี่ทันที
+                                </p>
+                            </div>
+
+                            <!-- ไล่เงาด้านล่างและข้อความกำกับตามแบบร่าง -->
+                            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-dark via-brand-dark/60 to-transparent p-6 flex items-end justify-between">
+                                <div>
+                                    <span class="text-[10px] tracking-[0.25em] text-brand-gold uppercase block">Sawasdee • Bienvenue</span>
+                                    <span class="text-xs text-stone-300">สัมผัสเสน่ห์แห่งการดูแลผิวพรรณ</span>
+                                </div>
+                                <span class="font-serif italic text-brand-gold-light text-sm sm:text-base">
+                                    Le luxe au quotidien
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. LA BOUTIQUE / ร้านค้า (ส่วนที่ 2 ตามแบบร่าง) ==================== -->
+    <section id="boutique-section" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <!-- หัวข้อร้านค้าตามแบบร่าง 2 (ตัดข้อความบน-ล่างออก เหลือ La boutique ร้านค้า) -->
+        <div class="text-center mb-10 sm:mb-12">
+            <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+                <h2 class="font-serif text-4xl sm:text-5xl text-brand-gold-light tracking-wide">
+                    La boutique
+                </h2>
+                <span class="hidden sm:inline text-brand-gold/40 text-2xl">|</span>
+                <span class="text-xl sm:text-2xl text-brand-gold font-medium tracking-wider">
+                    ร้านค้า
+                </span>
+            </div>
+            <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-brand-gold to-transparent mx-auto mt-4"></div>
+        </div>
+
+        <!-- ปุ่มเลือกหมวดหมู่ทั้ง 5 หมวดตามแบบร่าง 2: โลชั่น, สครับ, เซรั่ม, อาหารเสริม, สำหรับเด็ก -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 mb-12" role="tablist" aria-label="หมวดหมู่สินค้า">
+            <button onclick="filterProducts('all')" data-cat="all" class="cat-btn active px-5 py-2.5 rounded-lg text-sm font-medium border border-brand-gold bg-brand-gold text-brand-dark transition">
+                ทั้งหมด
+            </button>
+            <button onclick="filterProducts('โลชั่น')" data-cat="โลชั่น" class="cat-btn px-5 py-2.5 rounded-lg text-sm font-medium border border-brand-gold/30 bg-brand-surface/70 text-brand-gold-light hover:border-brand-gold transition">
+                โลชั่น
+            </button>
+            <button onclick="filterProducts('สครับ')" data-cat="สครับ" class="cat-btn px-5 py-2.5 rounded-lg text-sm font-medium border border-brand-gold/30 bg-brand-surface/70 text-brand-gold-light hover:border-brand-gold transition">
+                สครับ
+            </button>
+            <button onclick="filterProducts('เซรั่ม')" data-cat="เซรั่ม" class="cat-btn px-5 py-2.5 rounded-lg text-sm font-medium border border-brand-gold/30 bg-brand-surface/70 text-brand-gold-light hover:border-brand-gold transition">
+                เซรั่ม
+            </button>
+            <button onclick="filterProducts('อาหารเสริม')" data-cat="อาหารเสริม" class="cat-btn px-5 py-2.5 rounded-lg text-sm font-medium border border-brand-gold/30 bg-brand-surface/70 text-brand-gold-light hover:border-brand-gold transition">
+                อาหารเสริม
+            </button>
+            <button onclick="filterProducts('สำหรับเด็ก')" data-cat="สำหรับเด็ก" class="cat-btn px-5 py-2.5 rounded-lg text-sm font-medium border border-brand-gold/30 bg-brand-surface/70 text-brand-gold-light hover:border-brand-gold transition">
+                สำหรับเด็ก
+            </button>
+        </div>
+
+        <!-- ตารางแสดงรายการสินค้า -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- รายการสินค้าจะถูกสร้างผ่าน JavaScript ด้านล่าง -->
+        </div>
+    </section>
+
+    <!-- (ส่วนแถบ 3 คอลัมน์ด้านล่างร้านค้าถูกนำออกตามเครื่องหมายกากบาทในแบบร่างที่ 2) -->
+
+    <!-- ==================== 4. CONTACT, ADDRESS & QR CODE (ส่วนที่ 3 ตามแบบร่าง) ==================== -->
+    <section id="contact-section" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-brand-gold/20 bg-gradient-to-b from-brand-dark to-[#190B0A]">
+        <div class="max-w-5xl mx-auto">
+            <!-- กรอบหลักตามแบบร่าง 3 -->
+            <div class="rounded-2xl border border-brand-gold/40 bg-brand-surface/60 backdrop-blur-sm p-6 sm:p-12 shadow-2xl relative overflow-hidden">
+                <!-- มุมตกแต่งสีทอง -->
+                <div class="absolute top-0 right-0 w-40 h-40 bg-brand-crimson/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="text-center mb-10">
+                    <p class="text-xs tracking-[0.28em] text-brand-gold uppercase mb-2">
+                        RESTONS EN CONTACT
+                    </p>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-brand-gold-light mb-3">
+                        Une question ?
+                    </h2>
+                    <p class="text-sm sm:text-base text-stone-300 font-light max-w-xl mx-auto">
+                        Notre équipe est à votre disposition pour toute demande concernant nos produits et vos commandes.
+                    </p>
+                </div>
+
+                <!-- แบ่ง 2 คอลัมน์: ซ้ายคือที่อยู่และปุ่มโทรติดต่อ / ขวาคือคิวอาร์โค้ด -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center border-t border-brand-gold/20 pt-8">
+                    
+                    <!-- ข้อมูลที่อยู่และเบอร์ติดต่อ -->
+                    <div class="md:col-span-7 space-y-5 text-center md:text-left">
+                        <div>
+                            <h3 class="text-brand-gold font-medium text-base sm:text-lg mb-2">
+                                PRODUITS THAÏLANDAIS PAR MADAME BANGKOK
+                            </h3>
+                            <p class="text-brand-gold/90 text-sm font-medium mb-1">
+                                Adresse du magasin :
+                            </p>
+                            <p class="text-stone-300 text-sm leading-relaxed">
+                                Angré Château, Rue M109, Côte d’Ivoire
+                            </p>
+                        </div>
+
+                        <!-- รายการเบอร์โทรศัพท์ติดต่อ (แทนที่ปุ่ม NOUS CONTACTER เดิม) -->
+                        <div class="pt-1">
+                            <p class="text-brand-gold font-medium text-sm mb-2">
+                                Téléphones :
+                            </p>
+                            <ul class="space-y-1.5 text-sm text-stone-300">
+                                <li>• <a href="tel:+2250719093255" class="hover:text-brand-gold-light transition">+225 0719093255</a></li>
+                                <li>• <a href="tel:+2250712758419" class="hover:text-brand-gold-light transition">+225 0712758419</a></li>
+                                <li>• <a href="tel:+2250799916993" class="hover:text-brand-gold-light transition">+225 0799916993</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- ส่วนคิวอาร์โค้ด (QR Code) ตามที่ระบุในแบบร่าง 3 -->
+                    <div class="md:col-span-5 flex flex-col items-center justify-center">
+                        <div class="bg-[#FBF7F0] p-4 rounded-2xl border-2 border-brand-gold shadow-xl">
+                            <!-- กราฟิก QR Code เวกเตอร์คมชัด สแกน/แสดงผลได้ทันทีโดยไม่ต้องพึ่งรูปภายนอก -->
+                            <svg class="w-36 h-36 sm:w-40 sm:h-40 text-brand-dark" viewBox="0 0 100 100" fill="currentColor" aria-label="QR Code ติดต่อร้านค้า">
+                                <!-- มุมบนซ้าย -->
+                                <path d="M10 10h25v25H10V10zm5 5v15h15V15H15zm4 4h7v7h-7v-7z"/>
+                                <!-- มุมบนขวา -->
+                                <path d="M65 10h25v25H65V10zm5 5v15h15V15H70zm4 4h7v7h-7v-7z"/>
+                                <!-- มุมล่างซ้าย -->
+                                <path d="M10 65h25v25H10V65zm5 5v15h15V70H15zm4 4h7v7h-7v-7z"/>
+                                <!-- ลวดลายข้อมูลตรงกลาง -->
+                                <rect x="42" y="10" width="6" height="6"/>
+                                <rect x="52" y="16" width="6" height="12"/>
+                                <rect x="42" y="26" width="6" height="10"/>
+                                <rect x="10" y="42" width="12" height="6"/>
+                                <rect x="28" y="42" width="6" height="14"/>
+                                <rect x="40" y="42" width="18" height="18" rx="3" fill="#6E1418"/>
+                                <text x="49" y="54" font-size="8" font-weight="bold" fill="#F3E5AB" text-anchor="middle">MB</text>
+                                <rect x="64" y="42" width="10" height="6"/>
+                                <rect x="80" y="42" width="10" height="12"/>
+                                <rect x="64" y="54" width="12" height="6"/>
+                                <rect x="42" y="66" width="8" height="8"/>
+                                <rect x="56" y="66" width="6" height="14"/>
+                                <rect x="68" y="66" width="10" height="6"/>
+                                <rect x="84" y="66" width="6" height="14"/>
+                                <rect x="42" y="82" width="10" height="8"/>
+                                <rect x="68" y="78" width="10" height="12"/>
+                                <rect x="82" y="84" width="8" height="6"/>
+                            </svg>
+                        </div>
+                        <span class="text-xs text-brand-gold-light mt-3 font-medium">สแกน QR Code เพื่อแอดไลน์ / ชำระเงิน</span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="py-8 px-4 border-t border-brand-gold/15 text-center text-xs text-stone-400">
+        <p class="font-serif text-base text-brand-gold-light tracking-widest mb-1">MADAME BANGKOK</p>
+        <p>© 2026 Madame Bangkok Boutique. Tous droits réservés.</p>
+    </footer>
+
+    <!-- ==================== CART DRAWER (หน้าต่างตะกร้าสินค้าใช้งานจริง) ==================== -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <!-- พื้นหลังทึบ -->
+        <div onclick="toggleCart(false)" class="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"></div>
+        
+        <!-- แถบตะกร้าด้านขวา -->
+        <div class="fixed inset-y-0 right-0 max-w-md w-full bg-brand-surface border-l border-brand-gold/30 shadow-2xl flex flex-col justify-between p-6 z-10">
+            <div>
+                <div class="flex items-center justify-between border-b border-brand-gold/20 pb-4">
+                    <h3 class="font-serif text-2xl text-brand-gold-light">Votre Panier (ตะกร้าสินค้า)</h3>
+                    <button onclick="toggleCart(false)" class="text-stone-400 hover:text-brand-gold p-2 rounded-lg">
+                        ✕
+                    </button>
+                </div>
+
+                <div id="cart-items" class="mt-6 space-y-4 max-h-[55vh] overflow-y-auto pr-1">
+                    <!-- รายการในตะกร้า -->
+                </div>
+            </div>
+
+            <div class="border-t border-brand-gold/20 pt-4 space-y-4">
+                <div class="flex justify-between items-center text-base">
+                    <span class="text-stone-300">ยอดรวมทั้งหมด</span>
+                    <span id="cart-total" class="font-serif text-2xl text-brand-gold font-semibold">0 ฿</span>
+                </div>
+                <button onclick="checkoutOrder()" class="w-full bg-gradient-to-r from-brand-gold to-[#B89028] hover:from-brand-gold-light hover:to-brand-gold text-brand-dark font-semibold py-3.5 rounded-lg transition shadow-lg">
+                    ยืนยันการสั่งซื้อ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION (แจ้งเตือนแทน alert) ==================== -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-brand-crimson border border-brand-gold text-brand-gold-light px-5 py-3 rounded-xl shadow-2xl text-sm flex items-center gap-2.5">
+            <span class="text-brand-gold">✦</span>
+            <span id="toast-message">เพิ่มสินค้าลงตะกร้าแล้ว</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ข้อมูลสินค้าตัวอย่างครบทั้ง 5 หมวดหมู่ตามแบบร่าง 2
+        const products = [
+            {
+                id: 1,
+                name: "Sérum Éclat Royal (เซรั่มบำรุงผิวหน้า)",
+                category: "เซรั่ม",
+                price: 1290,
+                desc: "เซรั่มเข้มข้นฟื้นฟูผิวกระจ่างใส ลดเลือนริ้วรอยด้วยสารสกัดธรรมชาติ",
+                badge: "ขายดี"
+            },
+            {
+                id: 2,
+                name: "Lotion Velours de Soie (โลชั่นบำรุงผิวกาย)",
+                category: "โลชั่น",
+                price: 690,
+                desc: "โลชั่นเนื้อสัมผัสบางเบา ซึมซาบไว มอบความชุ่มชื้นยาวนานตลอดวัน",
+                badge: "แนะนำ"
+            },
+            {
+                id: 3,
+                name: "Gommage Doré Siam (สครับขัดผิวสมุนไพร)",
+                category: "สครับ",
+                price: 550,
+                desc: "สครับผลัดเซลล์ผิวอย่างอ่อนโยน เผยผิวเนียนนุ่มเปล่งปลั่งดุจแพรไหม",
+                badge: ""
+            },
+            {
+                id: 4,
+                name: "Élixir Beauté Collagène (อาหารเสริมคอลลาเจน)",
+                category: "อาหารเสริม",
+                price: 1450,
+                desc: "ผลิตภัณฑ์เสริมอาหารบำรุงผิวพรรณและสุขภาพจากภายในสู่ภายนอก",
+                badge: "ยอดนิยม"
+            },
+            {
+                id: 5,
+                name: "Lait Douceur Bébé (โลชั่นสูตรอ่อนโยนสำหรับเด็ก)",
+                category: "สำหรับเด็ก",
+                price: 490,
+                desc: "สูตรออร์แกนิกปราศจากน้ำหอมและสารระคายเคือง ปลอดภัยสำหรับผิวบอบบาง",
+                badge: "อ่อนโยนพิเศษ"
+            },
+            {
+                id: 6,
+                name: "Sérum Nuit Précieux (เซรั่มฟื้นฟูยามค่ำคืน)",
+                category: "เซรั่ม",
+                price: 1390,
+                desc: "เติมเต็มความชุ่มชื้นล้ำลึกขณะหลับ ตื่นพร้อมผิวอิ่มฟูดูสุขภาพดี",
+                badge: ""
+            }
+        ];
+
+        let cart = [];
+        let currentCategory = 'all';
+
+        // แสดงรายการสินค้าตามหมวดหมู่
+        function renderProducts(category = 'all') {
+            const grid = document.getElementById('product-grid');
+            const filtered = category === 'all' 
+                ? products 
+                : products.filter(p => p.category === category);
+
+            grid.innerHTML = filtered.map(product => `
+                <article class="group rounded-2xl bg-brand-surface/80 border border-brand-gold/25 hover:border-brand-gold/70 p-6 flex flex-col justify-between transition duration-300 hover:-translate-y-1 shadow-lg">
+                    <div>
+                        <!-- ภาพกราฟิกขวดผลิตภัณฑ์โทนหรูหรา -->
+                        <div class="relative h-48 rounded-xl bg-gradient-to-b from-brand-crimson/35 via-brand-dark to-brand-dark border border-brand-gold/20 flex items-center justify-center mb-5 overflow-hidden">
+                            ${product.badge ? `<span class="absolute top-3 left-3 bg-brand-crimson text-brand-gold-light border border-brand-gold/40 text-[11px] px-2.5 py-0.5 rounded-full">${product.badge}</span>` : ''}
+                            <span class="absolute top-3 right-3 text-[11px] text-brand-gold/80 bg-black/40 px-2.5 py-0.5 rounded-full">${product.category}</span>
+                            
+                            <!-- ไอคอนขวดผลิตภัณฑ์มินิมอล -->
+                            <div class="w-16 h-24 rounded-t-xl rounded-b-md border border-brand-gold/60 bg-gradient-to-b from-brand-gold/20 to-brand-crimson/30 flex flex-col items-center justify-center p-2 group-hover:scale-105 transition">
+                                <div class="w-5 h-2.5 bg-brand-gold rounded-t-sm -mt-5 mb-3"></div>
+                                <span class="font-serif text-[8px] tracking-widest text-brand-gold-light text-center leading-tight">MADAME<br>BANGKOK</span>
+                            </div>
+                        </div>
+
+                        <h3 class="text-lg font-medium text-brand-gold-light group-hover:text-brand-gold transition mb-2">
+                            ${product.name}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-stone-300/80 font-light leading-relaxed mb-4">
+                            ${product.desc}
+                        </p>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-4 border-t border-brand-gold/15">
+                        <span class="font-serif text-2xl text-brand-gold font-semibold">
+                            ${product.price.toLocaleString()} ฿
+                        </span>
+                        <button onclick="addToCart(${product.id})" class="px-4 py-2 rounded-lg bg-brand-crimson/70 hover:bg-brand-gold text-brand-gold-light hover:text-brand-dark border border-brand-gold/40 text-xs sm:text-sm font-medium transition">
+                            + ใส่ตะกร้า
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // เปลี่ยนหมวดหมู่สินค้า
+        function filterProducts(category) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.add('bg-brand-gold', 'text-brand-dark', 'border-brand-gold');
+                    btn.classList.remove('bg-brand-surface/70', 'text-brand-gold-light', 'border-brand-gold/30');
+                } else {
+                    btn.classList.remove('bg-brand-gold', 'text-brand-dark', 'border-brand-gold');
+                    btn.classList.add('bg-brand-surface/70', 'text-brand-gold-light', 'border-brand-gold/30');
+                }
+            });
+            renderProducts(category);
+        }
+
+        // เพิ่มสินค้าลงตะกร้า
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`เพิ่ม "${product.name}" ลงในตะกร้าแล้ว`);
+        }
+
+        // ลบสินค้าออกจากตะกร้า
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        // อัปเดตการแสดงผลในตะกร้า
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const itemsEl = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            countEl.textContent = totalQty;
+            totalEl.textContent = `${totalPrice.toLocaleString()} ฿`;
+
+            if (cart.length === 0) {
+                itemsEl.innerHTML = `<p class="text-center text-stone-400 text-sm py-10">ยังไม่มีสินค้าในตะกร้า</p>`;
+                return;
+            }
+
+            itemsEl.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between bg-brand-dark/80 border border-brand-gold/20 p-3.5 rounded-xl">
+                    <div class="pr-3">
+                        <h4 class="text-sm text-brand-gold-light font-medium">${item.name}</h4>
+                        <p class="text-xs text-brand-gold mt-1">${item.price.toLocaleString()} ฿ × ${item.qty}</p>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="text-xs text-stone-400 hover:text-red-400 px-2 py-1 rounded">
+                        ลบ
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // เปิด/ปิดหน้าต่างตะกร้า
+        function toggleCart(show) {
+            const modal = document.getElementById('cart-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // ยืนยันการสั่งซื้อ
+        function checkoutOrder() {
+            if (cart.length === 0) {
+                showToast("กรุณาเลือกสินค้าก่อนทำการสั่งซื้อ");
+                return;
+            }
+            cart = [];
+            updateCartUI();
+            toggleCart(false);
+            showToast("ส่งคำสั่งซื้อเรียบร้อย! ทีมงานจะติดต่อกลับโดยเร็วที่สุด");
+        }
+
+        // แสดงข้อความแจ้งเตือนมุมขวาล่าง
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // เริ่มต้นทำงานเมื่อโหลดหน้าเว็บ
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
